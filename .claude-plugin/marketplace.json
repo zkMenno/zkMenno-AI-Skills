@@ -1,0 +1,24 @@
+{
+  "name": "zkmenno-ai-skills",
+  "owner": {
+    "name": "zkMenno"
+  },
+  "metadata": {
+    "description": "zkMenno's AI Skills: a personal collection of agent skills",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "design-suite",
+      "description": "Four companion UI design skills: brief (prompt enhancement, direction, DESIGN.md), Figma, build in code, and review/audit",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/design-brief",
+        "./skills/design-figma",
+        "./skills/design-build",
+        "./skills/design-review"
+      ]
+    }
+  ]
+}
