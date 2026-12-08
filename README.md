@@ -17,6 +17,14 @@ Four skills that work as a chain: brief, then Figma or code, then review. Each l
 
 The suite merges and reconciles eight open-source projects. Where they disagreed (card hover, durations, scroll reveals, type scales), one rule was picked and the reasoning written down in [`SOURCES-AND-OVERLAP.md`](skills/design-build/references/SOURCES-AND-OVERLAP.md).
 
+### Marketing suite
+
+| Skill | What it does |
+|---|---|
+| [`marketing-suite`](skills/marketing-suite) | A full marketing department in one skill. Scored website and funnel audits, copy with panel scoring and de-slop, ad hooks and paid-ads diagnosis, GEO and SEO, email, social, launches, positioning, offers, pricing, CRO, analytics and test design, plus 53 specialist playbooks for everything from referrals to RevOps. |
+
+It merges two collections: marketing-os supplies the core method (scores, artefacts, an honesty spine) and marketingskills supplies the depth. Where they overlap, the skill's router says which one leads.
+
 ## Install
 
 **claude.ai or the Claude desktop app:** download a `.skill` file from [`dist/`](dist) and upload it under Plugins (previously Customize > Skills).
@@ -26,6 +34,7 @@ The suite merges and reconciles eight open-source projects. Where they disagreed
 ```text
 /plugin marketplace add zkMenno/zkMenno-AI-Skills
 /plugin install design-suite@zkmenno-ai-skills
+/plugin install marketing-suite@zkmenno-ai-skills
 ```
 
 **Other agents ([skills.sh](https://skills.sh)):**
@@ -38,7 +47,9 @@ Or copy a folder from `skills/` into your agent's skills directory.
 
 ## Built on
 
-The design suite bundles or distils work from these projects. All credit for the underlying ideas goes to their authors; licences are kept in each skill's `LICENSES/` folder.
+Every skill here combines other people's open-source work. All credit for the underlying ideas goes to their authors; each skill's own README lists exactly what it took from where, and licences are kept in each skill's `LICENSES/` folder.
+
+**Design suite**
 
 - [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus: modes, craft floor, critique, audit, polish (Apache-2.0)
 - [Emil Kowalski's skills](https://github.com/emilkowalski/skills): motion and interaction craft (MIT)
@@ -49,6 +60,11 @@ The design suite bundles or distils work from these projects. All credit for the
 - [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) from Google Chrome: web platform guides (Apache-2.0)
 - [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) from Google Chrome: accessibility and LCP debugging (Apache-2.0)
 
+**Marketing suite**
+
+- [marketing-os](https://github.com/Yuzzyuk/marketing-os) by Yuzzyuk and contributors: core modules, scoring and the honesty spine (MIT)
+- [marketingskills](https://github.com/coreyhaines31/marketingskills) by Corey Haines: 53 specialist playbooks (MIT)
+
 ## Other skills worth installing
 
 Not mine, but I use or rate them:
@@ -56,7 +72,6 @@ Not mine, but I use or rate them:
 - [**ponytail**](https://github.com/DietrichGebert/ponytail): makes a coding agent reuse existing code, the standard library and native platform features before writing new code.
 - [**caveman**](https://github.com/JuliusBrussee/caveman): shortens what the agent says.
 - [**superpowers**](https://github.com/obra/superpowers): a full development method for coding agents (brainstorm, plan, test-driven work, review).
-- [**marketingskills**](https://github.com/coreyhaines31/marketingskills): copywriting, conversion, SEO and growth skills.
 - [**Anthropic skills**](https://github.com/anthropics/skills): the official examples, including documents (docx, xlsx, pptx, pdf) and the skill creator.
 
 ## Licence

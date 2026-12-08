@@ -22,7 +22,7 @@ For a new world with no deck to choose from, `references/library/palettes.json` 
 
 ## 2. Copy before layout
 
-Write the real words first: h1, section headings (each with a noun), button labels (verb plus object), errors, empty states. Follow `references/copy/copy.md` and `copy-voice.md`; check against `copy-tells.md` (the second-generation tells: invented specifics, stat strips, "X. Y." headings, contrast frames, virtue words). Interface microcopy: `references/copy/clarify.md`. If an `unslop` skill is available, run marketing copy through it. Never invent figures, reviews, customers or quotes.
+Write the real words first: h1, section headings (each with a noun), button labels (verb plus object), errors, empty states. Follow `references/copy/copy.md` and `copy-voice.md`; check against `copy-tells.md` (the second-generation tells: invented specifics, stat strips, "X. Y." headings, contrast frames, virtue words). Interface microcopy: `references/copy/clarify.md`. If an `unslop` skill is available, run marketing copy through it. For conversion strategy, offers and full marketing copy work, hand off to `marketing-suite`. Never invent figures, reviews, customers or quotes.
 
 ## 3. Structure
 
