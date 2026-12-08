@@ -1,0 +1,97 @@
+---
+name: design-build
+description: Build or restyle web UI directly in code with a senior designer's craft - landing pages, company sites, app screens, dashboards, components, forms, motion and interactions - in HTML/CSS/JS or the project's framework. Use when creating, redesigning, polishing, making bolder or quieter, animating, or adding gestures to a web interface. Use instead of frontend-design and landing-hero-design for build work.
+---
+
+# Design build: from brief to shipped UI in code
+
+Read `references/CORE.md` first. Then work through the steps below; open a reference only when its step needs it (the router table at the bottom lists them all).
+
+## 0. Know what you are building
+
+- **Vague ask:** run `design-brief` first, or do its steps inline: mode, reference, thesis, DESIGN SYSTEM, structure, refuse list. State assumptions in one line if the user is away.
+- **Existing project:** read DESIGN.md, tokens, theme config, a few representative components, and the framework. Build in its stack and conventions. A coherent existing look is the world; a local addition inherits it.
+- **Scope:** refinement (keep identity, copy and behaviour), new surface in an existing world (keep the system, choose structure), or new or replacement world (`references/direction/new-direction.md`).
+- **Mode** decides ambition: Persuade and Experience commit boldly; Operate and Read show ambition as precision (`references/direction/mode-*.md`, `operate.md`).
+
+## 1. Tokens first
+
+Write or reuse the tokens before any component: CSS custom properties on `:root` (or Tailwind `@theme`) for ground, secondary surface, ink, muted ink (4.5:1), one accent, semantic states; type roles; a 4px-based spacing scale; one radius scale; motion tokens (`--ease-out`, durations). If a DESIGN.md exists and Node is available, `npx @google/design.md export --format css-tailwind DESIGN.md` produces them.
+
+For a new world with no deck to choose from, `references/library/palettes.json` and `type.json` hold trade-tagged palettes and pairings; take the first fit.
+
+## 2. Copy before layout
+
+Write the real words first: h1, section headings (each with a noun), button labels (verb plus object), errors, empty states. Follow `references/copy/copy.md` and `copy-voice.md`; check against `copy-tells.md` (the second-generation tells: invented specifics, stat strips, "X. Y." headings, contrast frames, virtue words). Interface microcopy: `references/copy/clarify.md`. If an `unslop` skill is available, run marketing copy through it. Never invent figures, reviews, customers or quotes.
+
+## 3. Structure
+
+- **Persuade pages:** the first viewport is a thesis, not a header (`references/direction/landing-hero.md`). No 50/50 hero template, no stat strip, at most 25 words of supporting copy, one primary action. For company sites, the business kind decides what leads (`references/direction/taste-marketing-rules.md`): product UI for software, photographs for places and products, people for services; shader effects only for tech kinds.
+- **Operate screens:** open straight into the task. Familiar patterns, fixed rem type scale (ratio 1.125-1.2), density where users need it, skeletons not spinners, every component state, overlays that escape `overflow: hidden` (`<dialog>`, popover API).
+- **Read pages:** structure for comprehension, measure 65-75ch, wayfinding.
+- Layout craft: `references/craft/layout.md`; type: `typeset.md`; colour: `colorize.md`; responsive: `adapt.md`; first-run and empty states: `onboard.md`.
+
+## 4. Use the platform, correctly
+
+Before hand-rolling a dialog, popover, tooltip, menu, tabs, carousel, toast, form validation, view transition, scroll-driven effect, sticky header, dark mode or font loading, look it up in `references/platform/INDEX.md` (grep for a 2-5 word capability: `light dismiss dialog`, `anchor positioning tooltip`, `scroll entry effects`, `stable font fallback`). Follow the guide, including its fallback for anything not Baseline Widely available. With network access, `npx -y modern-web-guidance@latest search "<query>"` returns the freshest version.
+
+Need a library rather than a primitive (command menu, toast, drawer, drag and drop, charts)? `references/motion/pick-ui-library/GUIDE.md` picks one; do not hand-roll a toast.
+
+## 5. Motion and interaction
+
+Decide whether something should move before how (`references/motion/animate/GUIDE.md`): purpose, frequency, then property, curve, duration, interruption, exit. The philosophy and the invisible details are in `references/motion/emil-design-eng/GUIDE.md`.
+
+| Situation | Reference |
+|---|---|
+| One animation | `motion/animate/` (with `RECIPES.md`) |
+| Several elements together: staggers, entrances, view swaps | `motion/choreograph/` |
+| Drag, swipe, sheets, snap points | `motion/gestures/` |
+| Apple-like physical motion, springs, materials | `motion/apple-design/` |
+| Jank or dropped frames | `motion/animation-performance/`, `motion/performance-cheatsheet.md` |
+| Web app on a phone: 100vh, tap highlight, zooming inputs, safe areas | `motion/mobile-native/` |
+| React Native / Expo | `motion/animate-expo/` |
+| Toasts with Sonner | `motion/ask-sonner/` |
+| Not sure which of several looks is right | `motion/prototype/` (variants behind a live picker) |
+| Small fixes (tabular nums, scale on press, origin-aware popovers) | `motion/ui-cheatsheet.md` |
+| Purpose-first motion for a whole surface | `craft/motion-purpose.md` |
+
+Defaults: 150-250ms, ease-out for entering and responding, `transform`, `opacity`, `clip-path`, `filter` only; press feedback `scale(0.97)`; popovers grow from their trigger; no motion on keyboard-driven or high-frequency actions; `prefers-reduced-motion` honoured with content visible at rest.
+
+## 6. Adjust the volume when asked
+
+- Too safe or bland: `references/direction/bolder.md`; pushing past convention: `overdrive.md`.
+- Too loud: `quieter.md`; too complex: `distill.md`.
+- Needs personality in moments, not everywhere: `delight.md`.
+
+## 7. Look before calling it done
+
+1. Serve it locally (so fonts and assets load) and screenshot 1440 (first viewport and scrolled) and 390x844. Use the browser available: Claude in Chrome, the built-in browser, or Playwright headless in the workspace.
+2. Read the shots against the brief and `references/craft/craft-floor.md`: contrast, spacing rhythm, type measure, states, browser surfaces (selection, caret, scrollbars, focus ring), copy, every brief requirement findable within seconds.
+3. Fix in one batch; look once more.
+4. Hand off to `design-review` for a formal critique, accessibility, layout-shift or worst-case-data pass when the work is going to ship.
+
+Finish by reporting how to open it, what was assumed, what the client must supply, and whether DESIGN.md was written or needs updating (`references/system/document.md`).
+
+## Router
+
+| Need | Open |
+|---|---|
+| Precedence, modes, calibration, floor | `references/CORE.md` |
+| New visual world | `references/direction/new-direction.md` |
+| Hero and landing composition | `references/direction/landing-hero.md` |
+| Company site by business kind | `references/direction/taste-marketing-rules.md` |
+| Mode rules | `references/direction/mode-persuade.md`, `mode-operate.md`, `mode-read.md`, `operate.md` |
+| Craft floor (verify list, refuse list) | `references/craft/craft-floor.md` |
+| Type, colour, layout, responsive, onboarding | `references/craft/typeset.md`, `colorize.md`, `layout.md`, `adapt.md`, `onboard.md` |
+| Copy | `references/copy/` |
+| Platform primitives and fallbacks | `references/platform/INDEX.md` |
+| Motion and interaction | `references/motion/` (table in step 5) |
+| DESIGN.md format, writing, extracting | `references/system/` |
+| Palettes and type deck | `references/library/` |
+| Which source said what, and conflicts | `references/SOURCES-AND-OVERLAP.md` |
+
+Some bundled Impeccable files mention `npx impeccable <command>`: that CLI is optional. If it is not installed, do the check by eye on screenshots.
+
+## Note on bundled guides
+
+The Emil Kowalski guides under `references/motion/` were written as standalone skills. Ignore their "Initial Response" sections and their `/skill-name` invocations: read the matching folder in `references/motion/` instead. Mentions of `npx impeccable` are optional accelerators; without the CLI, check by eye on screenshots.
