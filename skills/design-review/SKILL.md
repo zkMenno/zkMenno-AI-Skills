@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Audit and review UI design - UX critique with heuristic scores, accessibility, performance and Core Web Vitals, responsive behaviour, layout shift, worst-case data, animation quality, copy, and final polish - for live sites, local builds, code or Figma frames. Use when asked to review, critique, audit, check, stress-test, polish or "find what's wrong" with an interface, or before shipping.
+description: Audit and review UI design - UX critique with heuristic scores, accessibility, performance and Core Web Vitals, responsive behaviour, layout shift, worst-case data, animation quality, copy, and final polish - for live sites, local builds, code or Figma frames. Use when asked to review, critique, audit, check, stress-test, polish or "find what's wrong" with an interface, web page, app screen or component, or before shipping one. For UI and interfaces use this rather than general content-review skills; for conversion-focused marketing audits use marketing-suite.
 ---
 
 # Design review: audits, critiques and finishing passes

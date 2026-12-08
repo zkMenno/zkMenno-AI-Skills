@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "zkMenno's AI Skills: a personal collection of agent skills",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
@@ -18,6 +18,15 @@
         "./skills/design-figma",
         "./skills/design-build",
         "./skills/design-review"
+      ]
+    },
+    {
+      "name": "marketing-suite",
+      "description": "A full marketing department in one skill: scored audits, copy with de-slop, ads, GEO and SEO, email, social, launches, positioning, pricing, CRO, analytics, plus 53 specialist playbooks",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/marketing-suite"
       ]
     }
   ]
