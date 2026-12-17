@@ -1,0 +1,767 @@
+{
+  "_about": "Extended phrase pack for unslop-writing. Phrase list derived from Boki's '148 AI phrases to avoid' (https://www.boki.io/blog/ai-phrases-to-avoid); regexes and fix notes written for this skill. Loaded by scripts/banned_phrase_scan.py and run like STRUCTURAL_PATTERNS (case-insensitive). Categories must exist in packs/manifest.json. 'soft' = check context before cutting.",
+  "patterns": [
+    {
+      "pattern": "\\brich tapestry\\b",
+      "category": "ai_vocabulary",
+      "severity": "hard",
+      "suggestion": "Name the parts."
+    },
+    {
+      "pattern": "\\bin the realm of\\b",
+      "category": "ai_vocabulary",
+      "severity": "hard",
+      "suggestion": "Name the field, or write 'in'."
+    },
+    {
+      "pattern": "\\bembark(?:s|ed|ing)? on (?:a|an|this|our|your|their) (?:\\w+ )?journey\\b",
+      "category": "ai_vocabulary",
+      "severity": "hard",
+      "suggestion": "Write 'start', or name the first step."
+    },
+    {
+      "pattern": "\\bnavigat(?:e|es|ed|ing) the complexit(?:y|ies) of\\b",
+      "category": "ai_vocabulary",
+      "severity": "hard",
+      "suggestion": "Name the real difficulty."
+    },
+    {
+      "pattern": "\\bleverag(?:e|es|ed|ing) (?:our|your|their|its|the|this|these|existing|ai|data)\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Write 'use'. Keep the finance sense."
+    },
+    {
+      "pattern": "\\bharness(?:es|ed|ing)? the (?:power|potential) of\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Say what it is used for."
+    },
+    {
+      "pattern": "\\bfoster(?:s|ed|ing)? a culture of\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Say what you do: run, reward or require."
+    },
+    {
+      "pattern": "\\belevat(?:e|es|ing) (?:your|our|their|the) \\w+",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Say what improves, and by how much."
+    },
+    {
+      "pattern": "\\bempower(?:s|ed|ing)? (?:\\w+ ){0,2}to\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Say what people can do now."
+    },
+    {
+      "pattern": "\\bstreamlin(?:e|es|ed|ing) (?:your|our|their|the) (?:\\w+ )?(?:workflows?|process(?:es)?|operations)\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Name the step removed or the time saved."
+    },
+    {
+      "pattern": "\\bseamless(?:ly)?\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Describe the steps."
+    },
+    {
+      "pattern": "\\bcutting[- ]edge\\b",
+      "category": "novelty_inflation",
+      "severity": "hard",
+      "suggestion": "Say what is new, and since when."
+    },
+    {
+      "pattern": "\\binnovative solutions?\\b",
+      "category": "novelty_inflation",
+      "severity": "hard",
+      "suggestion": "Say what it does differently."
+    },
+    {
+      "pattern": "\\bholistic approach\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Name the parts it covers."
+    },
+    {
+      "pattern": "\\bvibrant (?:community|ecosystem|culture|scene|network)\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Give one concrete detail."
+    },
+    {
+      "pattern": "\\b(?:a )?(?:myriad|plethora) of\\b",
+      "category": "ai_vocabulary",
+      "severity": "hard",
+      "suggestion": "Give the number."
+    },
+    {
+      "pattern": "\\bmeticulously (?:crafted|designed|curated|built|researched)\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Describe the check you ran."
+    },
+    {
+      "pattern": "\\bunderscor(?:e|es|ed|ing) the (?:importance|need|value|significance) of\\b",
+      "category": "significance_inflation",
+      "severity": "hard",
+      "suggestion": "Say why it matters."
+    },
+    {
+      "pattern": "\\ba testament to\\b",
+      "category": "significance_inflation",
+      "severity": "hard",
+      "suggestion": "State the evidence."
+    },
+    {
+      "pattern": "\\bparadigm shift\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Name the change."
+    },
+    {
+      "pattern": "\\bever[- ](?:evolving|changing)\\b",
+      "category": "ai_vocabulary",
+      "severity": "hard",
+      "suggestion": "Name what changed, and when."
+    },
+    {
+      "pattern": "\\b(?:boasts|boasting) (?!about\\b|that\\b)",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Write 'has' or 'includes'."
+    },
+    {
+      "pattern": "\\bin an era (?:where|when|of)\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "Start with the point."
+    },
+    {
+      "pattern": "\\bin (?:the|this|our) digital age\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "Start with the point."
+    },
+    {
+      "pattern": "\\bin an increasingly (?:digital|connected|complex|competitive|globali[sz]ed) world\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "Start with the point."
+    },
+    {
+      "pattern": "\\bnow more than ever\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "Give the reason it matters now."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))with the rise of\\b",
+      "category": "filler_opener",
+      "severity": "soft",
+      "suggestion": "Say what changed for this reader."
+    },
+    {
+      "pattern": "\\bhave you ever wondered\\b",
+      "category": "rhetorical_question",
+      "severity": "hard",
+      "suggestion": "Give the answer."
+    },
+    {
+      "pattern": "\\bimagine a world (?:where|in which|without)\\b",
+      "category": "rhetorical_setup",
+      "severity": "hard",
+      "suggestion": "Describe the real situation."
+    },
+    {
+      "pattern": "\\bno longer a luxury\\b",
+      "category": "negative_parallelism",
+      "severity": "hard",
+      "suggestion": "Say who needs it, and why now."
+    },
+    {
+      "pattern": "\\b(?:has|have) revolutioni[sz]ed the way\\b",
+      "category": "significance_inflation",
+      "severity": "hard",
+      "suggestion": "Name the change, with a number."
+    },
+    {
+      "pattern": "\\brevolutioni[sz](?:e|es|ed|ing)\\b",
+      "category": "novelty_inflation",
+      "severity": "soft",
+      "suggestion": "Name the specific change."
+    },
+    {
+      "pattern": "\\brevolutionary\\b",
+      "category": "novelty_inflation",
+      "severity": "soft",
+      "suggestion": "Name the specific change."
+    },
+    {
+      "pattern": "\\bas (?:\\w+ ){1,3}continues? to (?:evolve|grow|change|advance)\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "Say what changed."
+    },
+    {
+      "pattern": "\\bmore important than ever\\b",
+      "category": "significance_inflation",
+      "severity": "hard",
+      "suggestion": "Name what made it matter."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))when it comes to\\b",
+      "category": "filler_opener",
+      "severity": "soft",
+      "suggestion": "Start with the subject."
+    },
+    {
+      "pattern": "\\blet['’]s face it\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "State the fact."
+    },
+    {
+      "pattern": "\\bwe all know\\b",
+      "category": "reader_addressing",
+      "severity": "soft",
+      "suggestion": "State the claim and support it."
+    },
+    {
+      "pattern": "\\bcan be (?:overwhelming|daunting)\\b",
+      "category": "rhetorical_setup",
+      "severity": "soft",
+      "suggestion": "Name the first thing to do."
+    },
+    {
+      "pattern": "\\bbefore we (?:get started|begin|dive in)\\b",
+      "category": "meta",
+      "severity": "hard",
+      "suggestion": "Just start."
+    },
+    {
+      "pattern": "\\blet['’]s explore\\b",
+      "category": "meta",
+      "severity": "hard",
+      "suggestion": "Start with the first point."
+    },
+    {
+      "pattern": "\\bwe['’]re (?:excited|thrilled|delighted|proud) to (?:announce|share|introduce|launch)\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say what shipped."
+    },
+    {
+      "pattern": "\\bin this (?:article|post|guide|blog post|piece),? we['’]ll\\b",
+      "category": "meta",
+      "severity": "hard",
+      "suggestion": "Give the answer."
+    },
+    {
+      "pattern": "\\blook no further\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say what you offer."
+    },
+    {
+      "pattern": "\\byou['’]re not alone\\b",
+      "category": "reader_addressing",
+      "severity": "soft",
+      "suggestion": "Name the problem in detail."
+    },
+    {
+      "pattern": "\\bit(?:['’]s| is) (?:important|crucial|essential) to (?:note|remember|understand)\\b",
+      "category": "filler",
+      "severity": "hard",
+      "suggestion": "State the fact."
+    },
+    {
+      "pattern": "\\bit(?:['’]s| is) worth (?:noting|mentioning|pointing out)\\b",
+      "category": "filler",
+      "severity": "hard",
+      "suggestion": "State the fact."
+    },
+    {
+      "pattern": "\\b(?:it goes without saying|needless to say)\\b",
+      "category": "filler",
+      "severity": "hard",
+      "suggestion": "Say it, or cut it."
+    },
+    {
+      "pattern": "\\blet['’]s (?:dive|delve) (?:into|in|deeper)\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "Start with the point."
+    },
+    {
+      "pattern": "\\blet['’]s take a (?:closer|deeper) look\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "Start with the point."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))the truth is\\b",
+      "category": "emphasis_crutch",
+      "severity": "soft",
+      "suggestion": "Cut it."
+    },
+    {
+      "pattern": "\\blet me be clear\\b",
+      "category": "emphasis_crutch",
+      "severity": "hard",
+      "suggestion": "Cut it."
+    },
+    {
+      "pattern": "\\bspoiler alert\\b",
+      "category": "performative",
+      "severity": "soft",
+      "suggestion": "State the point."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))at its core\\b",
+      "category": "filler_opener",
+      "severity": "soft",
+      "suggestion": "Give the definition."
+    },
+    {
+      "pattern": "\\bas (?:mentioned|noted|discussed|stated) (?:above|earlier|previously|before)\\b",
+      "category": "meta",
+      "severity": "soft",
+      "suggestion": "Link to the section, or cut it."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))(?:furthermore|moreover|additionally),",
+      "category": "filler_opener",
+      "severity": "soft",
+      "suggestion": "Start the sentence cold, or use 'also'."
+    },
+    {
+      "pattern": "\\bit could be argued that\\b",
+      "category": "filler",
+      "severity": "hard",
+      "suggestion": "Commit to the claim, or cut it."
+    },
+    {
+      "pattern": "\\bit may (?:well )?be the case that\\b",
+      "category": "filler",
+      "severity": "hard",
+      "suggestion": "Commit to the claim, or cut it."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))it seems (?:like|that)\\b",
+      "category": "filler",
+      "severity": "soft",
+      "suggestion": "Commit to the claim, or say what is uncertain."
+    },
+    {
+      "pattern": "\\bgame[- ]chang(?:er|ing)\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Show the result, with a number."
+    },
+    {
+      "pattern": "\\bgroundbreaking\\b",
+      "category": "novelty_inflation",
+      "severity": "soft",
+      "suggestion": "Say what is new and give the evidence."
+    },
+    {
+      "pattern": "\\bunlock(?:s|ed|ing)? the (?:full )?(?:power|potential) of\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say what it does."
+    },
+    {
+      "pattern": "\\bnext[- ]level\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Name the target."
+    },
+    {
+      "pattern": "\\bto new heights\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Name the improvement."
+    },
+    {
+      "pattern": "\\bsupercharg(?:e|es|ed|ing)\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say what gets faster, and by how much."
+    },
+    {
+      "pattern": "\\bnext[- ]generation\\b",
+      "category": "novelty_inflation",
+      "severity": "soft",
+      "suggestion": "Say what is new."
+    },
+    {
+      "pattern": "\\b(?:best[- ]in[- ]class|world[- ]class)\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Give the comparison and its source."
+    },
+    {
+      "pattern": "\\bstate[- ]of[- ]the[- ]art\\b",
+      "category": "novelty_inflation",
+      "severity": "soft",
+      "suggestion": "Say what it uses and why that matters."
+    },
+    {
+      "pattern": "\\b(?:blazing|lightning)[- ]fast\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Give the time."
+    },
+    {
+      "pattern": "\\beffortless(?:ly)?\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "List the steps it takes."
+    },
+    {
+      "pattern": "\\ba must[- ]have\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say who it is for, and why."
+    },
+    {
+      "pattern": "\\bskyrocket(?:s|ed|ing)?\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Give the growth and the period."
+    },
+    {
+      "pattern": "\\bun(?:paralleled|matched|rivaled|rivalled)\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Name the specific advantage."
+    },
+    {
+      "pattern": "\\bsustainable growth\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Name the metric and how you will move it."
+    },
+    {
+      "pattern": "\\bfuture[- ]proof(?:s|ed|ing)?\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Say what you will review, and when."
+    },
+    {
+      "pattern": "\\bguaranteed results\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say what you will measure."
+    },
+    {
+      "pattern": "\\bnever been easier\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say what the tool does."
+    },
+    {
+      "pattern": "\\bthe ultimate guide\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say what it covers."
+    },
+    {
+      "pattern": "\\ba comprehensive guide\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Say what it covers."
+    },
+    {
+      "pattern": "\\ball[- ]in[- ]one\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "List what it does."
+    },
+    {
+      "pattern": "\\bin (?:just )?a few (?:simple )?clicks\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Give the real number of steps."
+    },
+    {
+      "pattern": "\\bsimple,? yet powerful\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Name one concrete capability."
+    },
+    {
+      "pattern": "\\bcould be (?:disastrous|catastrophic)\\b",
+      "category": "significance_inflation",
+      "severity": "soft",
+      "suggestion": "State the actual failure."
+    },
+    {
+      "pattern": "\\bmove the needle\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Name the metric and the change."
+    },
+    {
+      "pattern": "\\bbest practices\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Name the practice."
+    },
+    {
+      "pattern": "\\bdriv(?:e|es|ing) (?:results|impact|engagement|value)\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Name the metric."
+    },
+    {
+      "pattern": "\\bactionable insights?\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "State the insight and the action."
+    },
+    {
+      "pattern": "\\blow[- ]hanging fruit\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Name the quick win."
+    },
+    {
+      "pattern": "\\bdeep[- ]dive\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Say what is covered."
+    },
+    {
+      "pattern": "\\bunder the hood\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Name the mechanism."
+    },
+    {
+      "pattern": "\\bout of the box\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Say what works without setup."
+    },
+    {
+      "pattern": "\\b(?:does|do|did|doing) the heavy lifting\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Name the work."
+    },
+    {
+      "pattern": "\\bsingle source of truth\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Say what lives there."
+    },
+    {
+      "pattern": "\\bthought leadership\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Make the argument."
+    },
+    {
+      "pattern": "\\b(?:add(?:s|ing)? value|value[- ]add)\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Name the value."
+    },
+    {
+      "pattern": "\\bahead of the curve\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Say what to do this quarter."
+    },
+    {
+      "pattern": "\\bcontent ecosystem\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Name the channels or tools."
+    },
+    {
+      "pattern": "\\bgrowth (?:engine|flywheel)\\b",
+      "category": "jargon",
+      "severity": "hard",
+      "suggestion": "Describe what drives the growth."
+    },
+    {
+      "pattern": "\\bnorth star\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Name the metric."
+    },
+    {
+      "pattern": "\\bcompetitive (?:edge|advantage)\\b",
+      "category": "jargon",
+      "severity": "soft",
+      "suggestion": "Name the advantage."
+    },
+    {
+      "pattern": "\\b(?:isn['’]t|is not|wasn['’]t) (?:just |really |only )?about [^.!?\\n]{1,60}[.,;—-]\\s*it['’]s (?:really |all )?about\\b",
+      "category": "contrastive_definition",
+      "severity": "hard",
+      "suggestion": "Say the second part only."
+    },
+    {
+      "pattern": "\\bisn['’]t (?:optional|a luxury)\\. it['’]s (?:essential|a necessity|mandatory|required)\\b",
+      "category": "negative_parallelism",
+      "severity": "hard",
+      "suggestion": "Say what goes wrong without it."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))not \\w+(?: \\w+)?\\. just \\w+",
+      "category": "dramatic_fragment",
+      "severity": "soft",
+      "suggestion": "Explain what happens."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))less \\w+, more \\w+",
+      "category": "slogan_fragment",
+      "severity": "soft",
+      "suggestion": "Say what to change."
+    },
+    {
+      "pattern": "\\bis (?:so much )?more than (?:just )?(?:a|an) \\w+",
+      "category": "contrastive_definition",
+      "severity": "soft",
+      "suggestion": "Say what else it involves."
+    },
+    {
+      "pattern": "\\bgone are the days\\b",
+      "category": "throat_clearing",
+      "severity": "hard",
+      "suggestion": "Say what changed, and when."
+    },
+    {
+      "pattern": "\\bwhether you['’]re (?:a|an) (?:\\w+ )?(?:beginner|novice|newbie|first-timer)\\b",
+      "category": "reader_addressing",
+      "severity": "hard",
+      "suggestion": "Pick one reader and write for them."
+    },
+    {
+      "pattern": "\\bfrom (?:startups|small businesses|solopreneurs|freelancers) to (?:enterprises|large corporations|global brands|fortune 500)\\b",
+      "category": "false_range",
+      "severity": "hard",
+      "suggestion": "Name the actual audience."
+    },
+    {
+      "pattern": "\\bwhat does (?:this|that|it all) mean for you\\b",
+      "category": "rhetorical_question",
+      "severity": "hard",
+      "suggestion": "State what it means."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))the (?:result|best part|catch|kicker|twist|answer)\\?",
+      "category": "rhetorical_setup",
+      "severity": "hard",
+      "suggestion": "State the result."
+    },
+    {
+      "pattern": "\\bwhat sets (?:\\w+ ){1,3}apart\\b",
+      "category": "promotional",
+      "severity": "soft",
+      "suggestion": "Name the difference."
+    },
+    {
+      "pattern": "\\bthink of it (?:as|like)\\b",
+      "category": "reader_steering",
+      "severity": "soft",
+      "suggestion": "Explain directly. Keep analogies for hard ideas."
+    },
+    {
+      "pattern": "\\blet that sink in\\b",
+      "category": "emphasis_crutch",
+      "severity": "hard",
+      "suggestion": "Let the point stand."
+    },
+    {
+      "pattern": "\\bit (?:was|has been) (?:found|shown|demonstrated) that\\b",
+      "category": "vague_attribution",
+      "severity": "hard",
+      "suggestion": "Name who found it."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))(?:to conclude|in summary|to sum up|all in all|in a nutshell),",
+      "category": "conclusion_scaffold",
+      "severity": "hard",
+      "suggestion": "End with a takeaway or next step."
+    },
+    {
+      "pattern": "(?m)(?:^|(?<=[.!?] ))ultimately,",
+      "category": "conclusion_scaffold",
+      "severity": "soft",
+      "suggestion": "Start with the takeaway."
+    },
+    {
+      "pattern": "\\bthe bottom line is\\b",
+      "category": "conclusion_scaffold",
+      "severity": "hard",
+      "suggestion": "State the point."
+    },
+    {
+      "pattern": "\\bby following these (?:steps|tips|guidelines)\\b",
+      "category": "conclusion_scaffold",
+      "severity": "hard",
+      "suggestion": "Give the one step to do first."
+    },
+    {
+      "pattern": "\\bthe future of (?:\\w+ ){1,3}(?:is|looks) bright\\b",
+      "category": "generic_conclusion",
+      "severity": "hard",
+      "suggestion": "Cut it."
+    },
+    {
+      "pattern": "\\bone thing is (?:clear|certain)\\b",
+      "category": "generic_conclusion",
+      "severity": "hard",
+      "suggestion": "State the specific expectation, and why."
+    },
+    {
+      "pattern": "\\bthe possibilities are endless\\b",
+      "category": "generic_conclusion",
+      "severity": "hard",
+      "suggestion": "Name one real use."
+    },
+    {
+      "pattern": "\\bembrac(?:e|ing) (?:the future|change)\\b",
+      "category": "generic_conclusion",
+      "severity": "hard",
+      "suggestion": "Say what to change."
+    },
+    {
+      "pattern": "\\bso what are you waiting for\\b",
+      "category": "generic_conclusion",
+      "severity": "hard",
+      "suggestion": "Give a specific next step."
+    },
+    {
+      "pattern": "\\bdon['’]t miss out\\b",
+      "category": "promotional",
+      "severity": "hard",
+      "suggestion": "Give the real deadline, if there is one."
+    },
+    {
+      "pattern": "\\bi hope this helps\\b",
+      "category": "communication_artifact",
+      "severity": "hard",
+      "suggestion": "End on the last useful line."
+    },
+    {
+      "pattern": "\\bhappy (?:writing|coding|reading|learning|building)!",
+      "category": "communication_artifact",
+      "severity": "hard",
+      "suggestion": "End on the last useful line."
+    },
+    {
+      "pattern": "\\b(?:start|begin) your (?:\\w+ )?journey\\b",
+      "category": "generic_conclusion",
+      "severity": "hard",
+      "suggestion": "Say what they can do today."
+    }
+  ]
+}

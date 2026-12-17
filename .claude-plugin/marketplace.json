@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "zkMenno's AI Skills: a personal collection of agent skills",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
@@ -27,6 +27,15 @@
       "strict": false,
       "skills": [
         "./skills/marketing-suite"
+      ]
+    },
+    {
+      "name": "writing-suite",
+      "description": "unslop-writing: audit or rewrite prose to remove AI writing patterns, with an extended pack of about 150 stock AI phrases and a concrete fix for each",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/unslop-writing"
       ]
     }
   ]
