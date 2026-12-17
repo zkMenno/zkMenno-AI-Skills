@@ -25,6 +25,12 @@ The suite merges and reconciles eight open-source projects. Where they disagreed
 
 It merges two collections: marketing-os supplies the core method (scores, artefacts, an honesty spine) and marketingskills supplies the depth. Where they overlap, the skill's router says which one leads.
 
+### Writing suite
+
+| Skill | What it does |
+|---|---|
+| [`unslop-writing`](skills/unslop-writing) | Finds and removes AI writing patterns, as an audit or a two-pass rewrite, and can learn and write in your voice. It is the full unslop skill plus an extended pack of 127 scanner rules for stock AI phrases (hype, corporate clichés, generic openers, canned endings), each with a one-line fix. |
+
 ## Install
 
 **claude.ai or the Claude desktop app:** download a `.skill` file from [`dist/`](dist) and upload it under Plugins (previously Customize > Skills).
@@ -35,6 +41,7 @@ It merges two collections: marketing-os supplies the core method (scores, artefa
 /plugin marketplace add zkMenno/zkMenno-AI-Skills
 /plugin install design-suite@zkmenno-ai-skills
 /plugin install marketing-suite@zkmenno-ai-skills
+/plugin install writing-suite@zkmenno-ai-skills
 ```
 
 **Other agents ([skills.sh](https://skills.sh)):**
@@ -64,6 +71,11 @@ Every skill here combines other people's open-source work. All credit for the un
 
 - [marketing-os](https://github.com/Yuzzyuk/marketing-os) by Yuzzyuk and contributors: core modules, scoring and the honesty spine (MIT)
 - [marketingskills](https://github.com/coreyhaines31/marketingskills) by Corey Haines: 53 specialist playbooks (MIT)
+
+**Writing suite**
+
+- [unslop](https://github.com/theclaymethod/unslop) by claytonkim (The Clay Method): the full de-slop skill (MIT)
+- [148 AI phrases to avoid](https://www.boki.io/blog/ai-phrases-to-avoid) by Boki: the phrase list behind the extended pack (not bundled)
 
 ## Other skills worth installing
 
