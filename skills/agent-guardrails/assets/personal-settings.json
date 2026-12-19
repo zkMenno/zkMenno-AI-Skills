@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.git-credentials)"
+    ]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: the <your-github-user> account on GitHub and every repo under it"
+    ],
+    "allow": [
+      "$defaults",
+      "Pushing feature branches and opening PRs in <your-github-user> repos is fine"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Deploying to production, changing DNS, or changing server infrastructure needs an explicit request",
+      "Merging into a default branch needs an explicit request",
+      "Database migrations that drop or rewrite data need an explicit request"
+    ],
+    "hard_deny": [
+      "$defaults",
+      "Never print, copy or send secrets, tokens or .env contents anywhere"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true
+  }
+}

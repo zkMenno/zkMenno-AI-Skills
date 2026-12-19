@@ -37,6 +37,16 @@
       "skills": [
         "./skills/unslop-writing"
       ]
+    },
+    {
+      "name": "agentic-suite",
+      "description": "Agent guardrails (deny rules, Stop hook, auto mode and sandbox settings, merge gates) and instruction audits (prune CLAUDE.md, skills and preferences against the current model)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/agent-guardrails",
+        "./skills/instruction-audit"
+      ]
     }
   ]
 }
