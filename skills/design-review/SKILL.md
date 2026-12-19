@@ -53,6 +53,21 @@ Every review covers what applies of:
 - **Copy:** the tells in `copy-tells.md`, button labels, error messages that name problem and fix, terminology consistency.
 - **Motion:** purpose, duration, easing, interruptibility, reduced motion (`review-animations/STANDARDS.md`).
 
+### Slop sweep
+
+Generated UI drifts into the same tells even when the floor passes. Flag each one with evidence (computed value, selector, frame):
+
+1. **Delete first.** Supporting text that repeats what a chart, label or icon already shows; section-name labels ("Overview", "Features"); decorative separators; pulse dots; glowing text; scroll reveals. In critiques, the first recommended fix round is the delete round.
+2. **Symbols as text.** "Brand · 3h" middle-dot meta lines; typed arrows (`→`, `↗`) where an icon belongs.
+3. **Mood names.** Tokens, classes or layers named by mood (`quiet`, `whisper`, `calm`) instead of role (`button-hover`, `text-muted`).
+4. **Too many sizes.** More than about three text sizes on an Operate screen; h1 used for a short prompt above an input; hierarchy made only with size and weight where a lighter neutral would do; a brand serif outside the places DESIGN.md allows.
+5. **Off-scale values.** Any gap, padding, margin or control height not on the scale (18px between 16 and 20). Proximity: a label closer to the field above than to its own; gaps inside a group not smaller than gaps between groups.
+6. **Nested corners.** Outer radius should equal inner radius + the padding between them; equal radii on nested boxes is a defect.
+7. **Colour without meaning.** Accent used often or for several jobs; a hue outside the palette (usually purple or violet); emphasis changed by new colours instead of one step on the neutral ladder.
+8. **Icon sources.** Lucide where DESIGN.md did not choose it (the generated-UI default); a library mixed with hand-drawn one-offs; icons beside text taller than the text; icon-only buttons with icons too small to see.
+9. **Best-case data.** Smooth curves and neat numbers. Check against the schema, validation limits and API contracts: max lengths, nulls, zero, huge counts.
+10. **Fully static.** State changes (open, add, remove, save) that snap with no transition.
+
 ## 4. Report
 
 Open with a one-line verdict and the scope reviewed. Then findings, most severe first:
