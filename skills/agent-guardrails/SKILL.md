@@ -9,7 +9,13 @@ Models now steer themselves; the setup decides what they may do and when they ar
 human loop must be covered by the model, the harness or the environment. Rules that must hold go into settings,
 hooks and CI. Prose keeps only one plain sentence per rule, with its reason.
 
-Based on "Rethinking Claude Code best practices" (claude.dev, Dec 2026). Check `/help` or the docs if a setting
+Based on "Rethinking Claude Code best practices" (claude.dev, Dec 2026).
+
+Where it holds: `.claude/settings.json` (deny rules, hooks) loads only in Claude Code started from the repo root.
+Claude Cowork chats that clone a repo load its `CLAUDE.md`, `AGENTS.md`, skills and agents, but not that file (tested
+Dec 2026: a denied command ran). So write every hard rule twice: once as a setting, once as a plain instruction with its
+reason, including "run `bash .claude/check.sh` before you say done". In Cowork, GitHub rules and CI are the only gates
+that can't be skipped. Check `/help` or the docs if a setting
 name below has changed.
 
 ## 1. Take stock (read-only)
@@ -46,8 +52,9 @@ Notes:
 - Run `check.sh` yourself and record the time. Don't ship a check you haven't seen pass.
 
 ## 4. Instructions
-Add one short "Guardrails that run by themselves" section to the main instruction file: what is denied, what the
-hook runs, and "if a guardrail blocks something the job needs, stop and tell the owner". If `CLAUDE.md` only says
+Add one short "Guardrails" section to the main instruction file: run `check.sh` before saying done, what never to do
+and why, where `settings.json` enforces it (and where it does not), and "if a guardrail blocks something the job
+needs, stop and tell the owner". If `CLAUDE.md` only says
 "read AGENTS.md", replace that with `@AGENTS.md` so the rules load every time. For other agents, add: "run
 `bash .claude/check.sh` before you finish".
 

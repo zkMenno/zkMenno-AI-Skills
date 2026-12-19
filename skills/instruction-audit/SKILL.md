@@ -13,7 +13,10 @@ real decision, with hard rules enforced by tools instead of prose.
 - Every instruction source: root and nested `CLAUDE.md`/`AGENTS.md`, docs they say to read "every chat", skills,
   `.claude/agents/`, project instructions, the user's global preferences and saved memory preferences.
 - Size: words per file, and the total a typical session must read before working (follow the "read first" chain).
-- In Claude Code, also run `/doctor prompt-audit` and `/context` and use their output.
+- In Claude Code, also run `/doctor prompt-audit` and `/context` and use their output. Where those commands don't
+  exist (Claude Cowork, claude.ai), count words with `wc -w` per file and per chain instead, and say so.
+- Check which files the host actually loads: Cowork loads `CLAUDE.md`, its `@` imports, skills and agents, but not
+  `.claude/settings.json`. A rule that lives only in settings is unenforced there.
 
 ## 2. Classify every rule
 For each rule, pick one:
