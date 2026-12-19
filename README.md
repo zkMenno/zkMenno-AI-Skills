@@ -31,6 +31,15 @@ It merges two collections: marketing-os supplies the core method (scores, artefa
 |---|---|
 | [`unslop-writing`](skills/unslop-writing) | Finds and removes AI writing patterns, as an audit or a two-pass rewrite, and can learn and write in your voice. It is the full unslop skill plus an extended pack of 127 scanner rules for stock AI phrases (hype, corporate clichés, generic openers, canned endings), each with a one-line fix. |
 
+### Agentic suite
+
+| Skill | What it does |
+|---|---|
+| [`agent-guardrails`](skills/agent-guardrails) | Makes a repo safe for long agent runs: deny rules for what can't be undone, a Stop hook that runs fast checks before Claude may finish (tested by a script), personal auto-mode and sandbox settings, and merge gates. |
+| [`instruction-audit`](skills/instruction-audit) | Audits and prunes agent instructions against the current model: what to keep, enforce, move to a skill or cut, with evidence before cutting and PRs instead of silent edits. |
+
+Both follow "Rethinking Claude Code best practices" (claude.dev, Dec 2026): rules that must hold live in settings, hooks and CI; prose keeps only what the agent can't see in the code.
+
 ## Install
 
 **claude.ai or the Claude desktop app:** download a `.skill` file from [`dist/`](dist) and upload it under Plugins (previously Customize > Skills).
@@ -42,6 +51,7 @@ It merges two collections: marketing-os supplies the core method (scores, artefa
 /plugin install design-suite@zkmenno-ai-skills
 /plugin install marketing-suite@zkmenno-ai-skills
 /plugin install writing-suite@zkmenno-ai-skills
+/plugin install agentic-suite@zkmenno-ai-skills
 ```
 
 **Other agents ([skills.sh](https://skills.sh)):**
