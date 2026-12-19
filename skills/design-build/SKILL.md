@@ -63,10 +63,25 @@ Defaults: 150-250ms, ease-out for entering and responding, `transform`, `opacity
 - Too loud: `quieter.md`; too complex: `distill.md`.
 - Needs personality in moments, not everywhere: `delight.md`.
 
+## Slop sweep (before the look)
+
+Generated UI drifts into the same tells even when the floor passes. Check each one; fix at the token or shared component.
+
+1. **Delete first.** The first fix round removes: supporting text that repeats what a chart, label or icon already shows; section-name labels ("Overview", "Features"); decorative separators; pulse dots; glowing text; scroll reveals. Shorten what stays.
+2. **Symbols are not text.** No "Brand · 3h" middle-dot meta lines; no typed arrows (`→`, `↗`) where an icon belongs.
+3. **Names say the role.** Tokens, classes and components use concrete role names (`button-hover`, `text-muted`), never mood words (`quiet`, `whisper`, `calm`).
+4. **Few sizes.** An Operate screen needs about three text sizes. Keep h1 for the page title, not a short prompt above an input. Make hierarchy with a lighter neutral before adding size or weight. A brand serif stays only where DESIGN.md puts it; generated UI keeps sneaking it into product screens.
+5. **On the scale.** Every gap, padding, margin and control height is a scale value; 18px between 16 and 20 is a defect. Proximity: a label sits closer to its own field than to the one above; gaps inside a group are smaller than gaps between groups.
+6. **Nested corners.** Outer radius = inner radius + the padding between them. Equal radii on nested boxes is a defect.
+7. **Colour means something.** The accent is rare and has one job. A hue outside the palette (usually purple or violet) is a defect. Neutrals form a ladder: to quieten or raise an element, move it one step.
+8. **One icon source.** Lucide is the generated-UI default: use it only when DESIGN.md chose it. Never mix a library with hand-drawn one-offs. An icon beside text is usually no taller than the text; an icon-only button gets an icon large enough to see in its 44px target.
+9. **Real data shape.** Read the schema, validation limits and API contracts before building: max lengths, nulls, zero, huge counts. Build for the worst case, not the smooth curve.
+10. **Not static either.** A screen with no motion at all also reads generated: give state changes (open, add, remove, save) a short transition from the motion tokens.
+
 ## 7. Look before calling it done
 
 1. Serve it locally (so fonts and assets load) and screenshot 1440 (first viewport and scrolled) and 390x844. Use the browser available: Claude in Chrome, the built-in browser, or Playwright headless in the workspace.
-2. Read the shots against the brief and `references/craft/craft-floor.md`: contrast, spacing rhythm, type measure, states, browser surfaces (selection, caret, scrollbars, focus ring), copy, every brief requirement findable within seconds.
+2. Read the shots against the brief, the slop sweep above and `references/craft/craft-floor.md`: contrast, spacing rhythm, type measure, states, browser surfaces (selection, caret, scrollbars, focus ring), copy, every brief requirement findable within seconds.
 3. Fix in one batch; look once more.
 4. Hand off to `design-review` for a formal critique, accessibility, layout-shift or worst-case-data pass when the work is going to ship.
 

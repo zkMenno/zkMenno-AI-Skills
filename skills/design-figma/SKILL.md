@@ -63,6 +63,21 @@ Wire only the flows that need proving. Use durations and easings from the motion
 
 After each screen: `get_screenshot` at the frame's real size and read it against the brief and the floor. Batch fixes, then look once more. Check in particular: one primary action per section, no eyebrows or chips, no nested cards, contrast on every surface, alignment to the grid, mobile frame not a scaled desktop. For a formal critique or a11y pass, hand off to `design-review`.
 
+### Slop sweep (each screen)
+
+Generated frames drift into the same tells even when the floor passes. Check each one; fix at the variable, style or component.
+
+1. **Delete first.** The first fix round removes: supporting text that repeats what a chart, label or icon already shows; section-name labels ("Overview", "Features"); decorative separators; pulse dots; glowing text. Shorten what stays.
+2. **Symbols are not text.** No "Brand · 3h" middle-dot meta lines; no typed arrows (`→`, `↗`) where an icon instance belongs.
+3. **Names say the role.** Variables, styles, components and layers use concrete role names (`button/hover`, `text/muted`), never mood words (`quiet`, `whisper`, `calm`).
+4. **Few sizes.** An Operate screen needs about three text styles. Keep the h1 style for the page title, not a short prompt above an input. Make hierarchy with a lighter neutral before adding size or weight. A brand serif stays only where DESIGN.md puts it.
+5. **On the scale.** Every auto-layout gap, padding and control height binds to a spacing variable; 18 between 16 and 20 is a defect. Proximity: a label sits closer to its own field than to the one above; gaps inside a group are smaller than gaps between groups.
+6. **Nested corners.** Outer radius = inner radius + the padding between them. Equal radii on nested frames is a defect.
+7. **Colour means something.** The accent is rare and has one job. A hue outside the colour variables (usually purple or violet) is a defect. Neutrals form a ladder: to quieten or raise an element, move it one step.
+8. **One icon source.** Lucide is the generated-UI default: use it only when DESIGN.md chose it. Never mix a library with hand-drawn one-offs. An icon beside text is usually no taller than the text; an icon-only button gets an icon large enough to see in its 44px target.
+9. **Real data shape.** Read the schema, validation limits and API contracts before drawing: max lengths, nulls, zero, huge counts. Draw the worst case as a frame state, not only the smooth curve.
+10. **Not static either.** Annotate or prototype a short transition for state changes (open, add, remove, save) with the motion tokens.
+
 ## 7. Hand off
 
 - Keep DESIGN.md and the Figma variables in sync; if the design changed the system, update DESIGN.md (`references/system/document.md`).
