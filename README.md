@@ -35,10 +35,11 @@ It merges two collections: marketing-os supplies the core method (scores, artefa
 
 | Skill | What it does |
 |---|---|
+| [`agent-job`](skills/agent-job) | Defines a new agent by interview: its job and limits, good and bad examples, a separate judge with pass or fail checks, and a rule from every correction. Ends with a dry run before anything is scheduled. |
 | [`agent-guardrails`](skills/agent-guardrails) | Makes a repo safe for long agent runs: deny rules for what can't be undone, a Stop hook that runs fast checks before Claude may finish (tested by a script), personal auto-mode and sandbox settings, and merge gates. |
 | [`instruction-audit`](skills/instruction-audit) | Audits and prunes agent instructions against the current model: what to keep, enforce, move to a skill or cut, with evidence before cutting and PRs instead of silent edits. |
 
-Both follow "Rethinking Claude Code best practices" (claude.dev, Dec 2026): rules that must hold live in settings, hooks and CI; prose keeps only what the agent can't see in the code.
+`agent-guardrails` and `instruction-audit` follow "Rethinking Claude Code best practices" (claude.dev, Dec 2026): rules that must hold live in settings, hooks and CI; prose keeps only what the agent can't see in the code.
 
 ## Install
 
@@ -86,6 +87,10 @@ Every skill here combines other people's open-source work. All credit for the un
 
 - [unslop](https://github.com/theclaymethod/unslop) by claytonkim (The Clay Method): the full de-slop skill (MIT)
 - [148 AI phrases to avoid](https://www.boki.io/blog/ai-phrases-to-avoid) by Boki: the phrase list behind the extended pack (not bundled)
+
+**Agentic suite**
+
+- Greg Isenberg ([@gregisenberg](https://x.com/gregisenberg)): the slide series behind `agent-job` (ideas only, not bundled)
 
 ## Other skills worth installing
 
