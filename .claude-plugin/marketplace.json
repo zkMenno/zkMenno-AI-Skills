@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "zkMenno's AI Skills: a personal collection of agent skills",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
@@ -40,10 +40,11 @@
     },
     {
       "name": "agentic-suite",
-      "description": "Agent guardrails (deny rules, Stop hook, auto mode and sandbox settings, merge gates) and instruction audits (prune CLAUDE.md, skills and preferences against the current model)",
+      "description": "Define a new agent by interview (job, examples, judge, lessons), agent guardrails (deny rules, Stop hook, auto mode and sandbox settings, merge gates) and instruction audits (prune CLAUDE.md, skills and preferences against the current model)",
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/agent-job",
         "./skills/agent-guardrails",
         "./skills/instruction-audit"
       ]
