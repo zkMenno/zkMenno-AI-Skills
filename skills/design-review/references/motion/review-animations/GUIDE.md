@@ -56,7 +56,7 @@ Flag these on sight, hard:
 - Missing `prefers-reduced-motion` handling on movement
 - Ungated `:hover` motion
 - Symmetric enter/exit timing on a press-and-release or hold interaction
-- Everything-at-once entrance where a 30–80ms stagger belongs (non-uniform, one entrance per container; see `../choreograph/GUIDE.md`)
+- Everything-at-once entrance where a 30–80ms stagger belongs (non-uniform, one entrance per container; see the `choreograph` guide in the `design-build` skill)
 
 ## Remedial Preference Hierarchy
 

@@ -83,7 +83,7 @@ Sweep for these seams — each is a known class of genuine opportunity:
 - Panels, popovers, menus that appear with no connection to their trigger → scale in with `transform-origin` at the trigger (Base UI: `var(--transform-origin)`); modals are exempt — they stay centered
 
 **Group entrances**
-- A grid or list that pops in all at once on a page users see occasionally → 30–80ms stagger, non-uniform, one entrance per container (see `../choreograph/GUIDE.md`); decorative, must never block interaction
+- A grid or list that pops in all at once on a page users see occasionally → 30–80ms stagger, non-uniform, one entrance per container (see the `choreograph` guide in the `design-build` skill); decorative, must never block interaction
 
 **Gesture seams**
 - Draggable/swipeable elements that snap with no physics → springs (`{ type: "spring", duration: 0.5, bounce: 0.2 }`, bounce 0.1–0.3), velocity-based dismissal (the last move faster than `~0.11px/ms` toward the way out; a flick back cancels), rubber-banding at boundaries instead of hard stops
