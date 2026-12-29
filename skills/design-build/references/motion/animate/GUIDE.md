@@ -134,8 +134,9 @@ Keep bounce at 0.1–0.3, and avoid bounce in most UI — reserve it for drag-to
 
 ### 6. Interruption and exit
 
-- **Transitions, not keyframes, for anything triggered rapidly** — toasts, toggles, anything a user can fire twice in a second. Transitions retarget from the current value; keyframes restart from zero.
+- **Transitions, not keyframes, for an element that can change course mid-way** — a toggle, a drag, a toast that gets dismissed or pushed up. Transitions retarget from the current value; keyframes restart from zero.
 - **Springs for gestures**, because they carry velocity through an interruption.
+- **A closed element that stays mounted can't be clicked or tabbed into.** `opacity: 0` hides it from the eye only, and once it closes to `scale(0.95)` instead of `scale(0)` it covers the page at almost full size. Add `visibility: hidden` to the closed state and `visibility` to the transition: it flips at the end of the exit, so the fade still shows. `pointer-events: none` alone leaves it in the tab order.
 - **Exit the way it entered.** A toast that slides in from the bottom leaves through the bottom. Symmetric paths are what make swipe-to-dismiss feel obvious.
 - **Asymmetric timing where the user is deciding.** Slow on the deliberate phase (a hold-to-confirm press: 2s linear), snappy on the system response (release: 200ms ease-out).
 
@@ -179,7 +180,7 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 | Animation on a keyboard shortcut or 100+/day action | No animation |
 | UI duration over 300ms with no reason | 150–250ms |
 | `transform-origin: center` on a trigger-anchored popover | `var(--transform-origin)` (modals exempt) |
-| Keyframes on toasts, toggles, rapidly-triggered elements | CSS transitions |
+| Keyframes on an element that's toggled, dragged, or moved again before it settles | CSS transitions |
 | Animating `width`/`height`/`margin`/`padding`/`top`/`left` | `transform` / `opacity` |
 | Motion `x`/`y`/`scale` props under load on versions before 14.2 | Upgrade to 14.2+, or a full `transform` string |
 | Ungated `:hover` motion | `@media (hover: hover) and (pointer: fine)` |

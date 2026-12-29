@@ -12,6 +12,8 @@ Read `references/CORE.md` first. Then work through the steps below; open a refer
 - **Vague ask:** run `design-brief` first, or do its steps inline: mode, reference, thesis, DESIGN SYSTEM, structure, refuse list. State assumptions in one line if the user is away.
 - **Existing project:** read DESIGN.md, tokens, theme config, a few representative components, and the framework. Build in its stack and conventions. A coherent existing look is the world; a local addition inherits it.
 - **Scope:** refinement (keep identity, copy and behaviour), new surface in an existing world (keep the system, choose structure), or new or replacement world (`references/direction/new-direction.md`).
+- **Marked-up screenshot:** when the user draws on a screenshot or frame, the marks are the whole job. Whatever is not marked stays as it was. List the marks as you read them, and name any mark that is unclear or contradicts the spec, before you build.
+- **Redesign of an existing screen:** first list every link, field, button, form action, heading and state it has now. After the build, check the list again. Something missing is a defect, unless it was removed on purpose; report each removal with its reason.
 - **Mode** decides ambition: Persuade and Experience commit boldly; Operate and Read show ambition as precision (`references/direction/mode-*.md`, `operate.md`).
 
 ## 1. Tokens first
@@ -95,13 +97,13 @@ Run this after the slop sweep on Operate screens. DESIGN.md wins on a clash. Per
 
 **Layout**
 8. **One dominant element per view**, main content visible without scrolling on a 14-inch laptop (check at 1440x780). Each control sits next to what it changes. Use one alignment per section, and put padding on the parent, not on each child.
-9. **Use the shared page container** and its full width before wrapping or truncating. Only running prose gets a 65-75ch measure. Cut oversized headers and padding that push the task down the page. Align numbers in table columns so that digits line up.
+9. **Use the shared page container** and its full width before wrapping or truncating. Only running prose gets a 65-75ch measure. Cut oversized headers and padding that push the task down the page. Align numbers in table columns so that digits line up. A table that scrolls sideways on a phone shows it: a cut-off column or a fade at the edge.
 10. **Nothing shifts.** Sibling controls share one size. Reserve space for loading, hover and selected states; never change font weight on selection.
 
 **Behaviour**
 11. **The whole row is the target** when a row opens something, with a cue visible before hover. Use one real link or button per row; other controls in the row stay separately reachable by keyboard.
 12. **Summary first.** Cap long lists with "Show more".
-13. **One skeleton that matches the final layout.** Never chain skeletons or flash an empty state while loading. Confirm the result of each action, and block a second submit while the first one runs.
+13. **One skeleton that matches the final layout.** Never chain skeletons or flash an empty state while loading. Confirm the result of each action, and block a second submit while the first one runs. Never show "Sent" or "Saved" before the request succeeded; a form that is not connected yet says so.
 14. **One filled primary button per view. Never a modal on a modal:** use a step inside it, an inline panel or a page. A destructive action never looks like the primary one.
 15. **Tabs, filters, sort order and page number live in the URL**, so a view survives refresh and can be shared. Keep personal or sensitive values out of it.
 

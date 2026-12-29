@@ -91,11 +91,11 @@ Run this after the slop sweep on Operate screens. DESIGN.md wins on a clash. Fla
 6. **Borders.** Nested borders, or borders where space would separate; decorative icons; a sparkles icon as shorthand for AI.
 7. **Sections that do not apply.** Shown anyway, or an empty state asking for data this user cannot add. Upsell is the exception: a locked feature that is visible and labelled with its plan is not a defect, and promotional UI may use colour and repeat its call to action. Flag a locked feature that is hidden or has no plan label.
 8. **No dominant element**, main content below the fold on a 14-inch laptop (check at 1440x780), or a control far from what it changes.
-9. **Wasted width.** Text wrapped or truncated while its container has room. Running prose at 65-75ch is correct. Also flag wasted height: oversized headers or padding that push the task down the page. In tables, flag number columns whose digits do not line up.
+9. **Wasted width.** Text wrapped or truncated while its container has room. Running prose at 65-75ch is correct. Also flag wasted height: oversized headers or padding that push the task down the page. In tables, flag number columns whose digits do not line up, and a table that scrolls sideways on a phone with nothing to show it.
 10. **Shift.** Sibling controls of different sizes; layout moving on load, hover or selection; font weight changing on selection. Also flag mixed alignments inside one section.
 11. **Rows.** Only part of a row that opens something is clickable, no cue before hover, or row controls that the keyboard cannot reach separately.
 12. **Long lists** with no summary and no "Show more".
-13. **Loading.** Chained skeletons, a skeleton unlike the final layout, or an empty state that flashes first. Also flag an action with no confirmed result, or a submit that can fire twice.
+13. **Loading.** Chained skeletons, a skeleton unlike the final layout, or an empty state that flashes first. Also flag an action with no confirmed result, a submit that can fire twice, or a "Sent" or "Saved" message with no successful request behind it.
 14. **More than one filled primary button in a view; a modal opened from a modal; a destructive action styled like the primary one.**
 15. **Lost state.** Tabs, filters, sort order or page number that reset on refresh because they are not in the URL.
 16. **Siblings out of step.** The same pattern looks or behaves differently on a sibling page.

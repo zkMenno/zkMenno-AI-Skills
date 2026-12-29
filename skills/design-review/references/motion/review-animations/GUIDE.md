@@ -28,7 +28,7 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 5. **Origin & physical correctness.** Popovers/dropdowns/tooltips scale from their trigger (`transform-origin`), not center. Never animate from `scale(0)` — start from `scale(0.9–0.97)` + opacity (Modals are exempt — they stay centered.)
 
-6. **Interruptibility.** Rapidly-triggered or gesture-driven motion (toasts, toggles, drags) must be interruptible — CSS transitions or springs that retarget from current state, not keyframes that restart from zero.
+6. **Interruptibility.** Motion on an element that can change course mid-way (a toggle, a drag, a toast that gets dismissed or pushed up) must be interruptible — CSS transitions or springs that retarget from current state, not keyframes that restart from zero. Say what interrupts it. Another toast arriving doesn't restart this one.
 
 7. **GPU-only properties.** Prefer `transform` and `opacity`; `clip-path` and measured height (accordions) are the documented exceptions. Animating `width`/`height`/`margin`/`padding`/`top`/`left` (or Motion `x`/`y`/`scale` shorthands under load on versions before 14.2) is a performance finding.
 
@@ -48,7 +48,8 @@ Flag these on sight, hard:
 - Animation on a keyboard shortcut, command-palette toggle, or 100+/day action
 - UI duration > 300ms with no stated reason
 - `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
-- Keyframes on toasts, toggles, or anything added/triggered rapidly
+- Keyframes on an element that's toggled, dragged, or moved again before it settles
+- A closed element that stays mounted at `opacity: 0` and still takes clicks or focus (add `visibility: hidden` to the closed state)
 - Animating layout properties (`width`/`height`/`margin`/`padding`/`top`/`left`), except a measured-height accordion
 - Motion `x`/`y`/`scale` props (before `motion` 14.2) or layout animations on motion that runs while the page is busy
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
