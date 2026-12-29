@@ -103,6 +103,25 @@ All pass: give it to the owner with one line on the weakest point.
   same as a blind judge.
 - A judge's pass is not the owner's ok. "Needs my ok" still applies.
 
+### Hidden decision test
+Use this before an agent may make a kind of choice that the owner makes now. It tests the agent that decides, not the judge.
+
+1. Collect about 20 real past choices of that one kind. Take the owner's own words from chats, issue comments and reviews.
+   Commits often show what an agent wrote, not what the owner chose.
+2. Include choices where the owner rejected the advice. If the owner usually accepts the recommended option, agreement on
+   easy cases proves little.
+3. Give a fresh agent each case as it stood then: the question, the options and the facts known at that time. Hide the
+   answer, the recommendation and anything written later. Check that `good.md`, `lessons.md` and the other files it reads
+   don't hold the answer.
+4. Compare the picks. Report the rejected-advice cases apart from the rest, and show the owner every miss.
+5. Sort each miss: a missing rule (section 6), a missing fact, or an owner who has changed their mind. Retest on cases that
+   the agent has not seen.
+
+Agree on the pass mark with the owner before the run. Five cases are too few: an agent that is right 70% of the time still
+gets 5 out of 5 about 1 time in 6. With fewer than 20 cases, say that the result is weak. A pass covers only the kind of
+choice that was tested. Choices about money, stored data, security or anything that can't be undone stay with the owner,
+whatever the score.
+
 ## 6. Turn corrections into rules
 When the owner changes or rejects work, or a test or a user shows a mistake that got through, add one entry to
 `lessons.md`:
@@ -124,7 +143,7 @@ When the owner changes or rejects work, or a test or a user shows a mistake that
 1. Run the job once on real past input, with every outside action off.
 2. Show the owner the result and the judge's verdict. Turn the corrections into lessons and run it again.
 3. Switch on the schedule only after the owner accepts a result. Keep outside actions behind their ok at first, and loosen
-   one limit at a time.
+   one limit at a time. Before you hand over a kind of choice, run the hidden decision test (section 5).
 
 Put the files where every run can read them: a repo or project docs, not one chat's workspace. A scheduled run starts with
 no memory of this conversation, so its prompt must name the files and where they are. Each run leaves proof: when it ran,

@@ -18,6 +18,8 @@ Read `references/CORE.md` first: precedence, modes, the calibration list and the
 
 Skip it when the request is already specific and small (a targeted edit with values given): go straight to the building skill.
 
+**Common interaction pattern first:** when the ask centres on a pattern many products already solve (command menu, undo, inline editing, filters, search, onboarding, notifications), run `ui-research` before step 3, unless the user already gave references or a ui-research report exists. Brief from its recommendation: its findings fill States, Input and Copy; its "Skip" list goes under what the reference rules out.
+
 ## 1. Assess what is missing
 
 | Element | Look for | If missing |

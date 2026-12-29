@@ -1,6 +1,6 @@
 ---
-name: design-build
-description: Build or restyle web UI directly in code with a senior designer's craft - landing pages, company sites, app screens, dashboards, components, forms, motion and interactions - in HTML/CSS/JS or the project's framework. Use when creating, redesigning, polishing, making bolder or quieter, animating, or adding gestures to a web interface. Use instead of frontend-design and landing-hero-design for build work.
+name: "design-build"
+description: "Build or restyle web UI directly in code with a senior designer's craft - landing pages, company sites, app screens, dashboards, components, forms, motion and interactions - in HTML/CSS/JS or the project's framework. Use when creating, redesigning, polishing, making bolder or quieter, animating, or adding gestures to a web interface. Use instead of frontend-design for build work."
 ---
 
 # Design build: from brief to shipped UI in code
@@ -78,12 +78,55 @@ Generated UI drifts into the same tells even when the floor passes. Check each o
 9. **Real data shape.** Read the schema, validation limits and API contracts before building: max lengths, nulls, zero, huge counts. Build for the worst case, not the smooth curve.
 10. **Not static either.** A screen with no motion at all also reads generated: give state changes (open, add, remove, save) a short transition from the motion tokens.
 
+## Operate sweep (app screens, dashboards, settings, forms)
+
+Run this after the slop sweep on Operate screens. DESIGN.md wins on a clash. Persuade and Read pages skip it.
+
+**Text**
+1. **One label per field.** Add a hint only when people would fail without it (password rules, a date format). Errors appear under the field.
+2. **Secondary help goes behind an info control** that opens on hover, focus and tap. Anything needed to finish the task stays visible.
+3. **Each fact once per page**, one term per concept on every surface, no codebase names in the UI.
+
+**Less UI**
+4. **Data earns its place.** Drop counts, timestamps, KPI tiles and share bars the user cannot act on.
+5. **Badges mark exceptions**, never the default state or plain metadata.
+6. **Fewest borders, never nested.** Separate with space first. No decorative icons, and no sparkles icon as shorthand for AI.
+7. **Hide what does not apply.** Show an empty state with an action only when this user can add the missing data. Upsell is the exception: keep locked features visible and labelled with their plan. Promotional UI may use colour and repeat its call to action.
+
+**Layout**
+8. **One dominant element per view**, main content visible without scrolling on a 14-inch laptop (check at 1440x780). Each control sits next to what it changes. Use one alignment per section, and put padding on the parent, not on each child.
+9. **Use the shared page container** and its full width before wrapping or truncating. Only running prose gets a 65-75ch measure. Cut oversized headers and padding that push the task down the page. Align numbers in table columns so that digits line up.
+10. **Nothing shifts.** Sibling controls share one size. Reserve space for loading, hover and selected states; never change font weight on selection.
+
+**Behaviour**
+11. **The whole row is the target** when a row opens something, with a cue visible before hover. Use one real link or button per row; other controls in the row stay separately reachable by keyboard.
+12. **Summary first.** Cap long lists with "Show more".
+13. **One skeleton that matches the final layout.** Never chain skeletons or flash an empty state while loading. Confirm the result of each action, and block a second submit while the first one runs.
+14. **One filled primary button per view. Never a modal on a modal:** use a step inside it, an inline panel or a page. A destructive action never looks like the primary one.
+15. **Tabs, filters, sort order and page number live in the URL**, so a view survives refresh and can be shared. Keep personal or sensitive values out of it.
+
+**Consistency**
+16. **Reuse the component, then check its sibling pages** for the same change. If they are out of scope, list them in the report.
+17. **Known brands and integrations show their real logo**, with an accessible name. Keep the word when the mark alone is not recognisable.
+18. **Charts join points with straight segments** (smoothing invents values) and always show isolated points.
+19. **Removed UI takes its code with it:** the handlers, strings, styles, queries and tests that only served it. Check first that nothing else uses them. Never drop a useful feature, a permission check or an API contract to make a screen simpler.
+
 ## 7. Look before calling it done
 
-1. Serve it locally (so fonts and assets load) and screenshot 1440 (first viewport and scrolled) and 390x844. Use the browser available: Claude in Chrome, the built-in browser, or Playwright headless in the workspace.
+1. Serve it locally (so fonts and assets load) and screenshot 1440 (first viewport and scrolled) and 390x844. Use the browser available: Claude in Chrome, the built-in browser, or Playwright headless in the workspace. For a changed screen, take the before shot first, and use the same size and the same data for both. Also check 1280, 1024 and 768 for overflow, clipping and wrapping.
 2. Read the shots against the brief, the slop sweep above and `references/craft/craft-floor.md`: contrast, spacing rhythm, type measure, states, browser surfaces (selection, caret, scrollbars, focus ring), copy, every brief requirement findable within seconds.
-3. Fix in one batch; look once more.
+3. Fix in one batch; look once more. Then run the project's own type check, lint, build and tests that cover the change.
 4. Hand off to `design-review` for a formal critique, accessibility, layout-shift or worst-case-data pass when the work is going to ship.
+
+### Ship gate
+
+A new or redesigned screen is done only when every line holds. For a small edit, apply lines 1 to 4 to the part that changed.
+
+1. **Five seconds:** a new user can say what the screen is for. This is your judgement from the shot, so do not report it as a user test.
+2. **Next action:** it is obvious without reading everything.
+3. **One more cut:** you tried to remove something else, and any further cut would cost usefulness.
+4. **Proof:** you opened every screenshot and can name what it shows. A check without a shot, a value or a test result is reported as not checked.
+5. **The bar:** you opened one best-in-class product that does the same job (use `ui-research`) and named one thing it does better. Close that gap or say why it does not apply here. Never compare from memory: if you could not open one, report "not compared".
 
 Finish by reporting how to open it, what was assumed, what the client must supply, and whether DESIGN.md was written or needs updating (`references/system/document.md`).
 
@@ -109,4 +152,4 @@ Some bundled Impeccable files mention `npx impeccable <command>`: that CLI is op
 
 ## Note on bundled guides
 
-The Emil Kowalski guides under `references/motion/` were written as standalone skills. Ignore their "Initial Response" sections and their `/skill-name` invocations: read the matching folder in `references/motion/` instead. Mentions of `npx impeccable` are optional accelerators; without the CLI, check by eye on screenshots.
+The Emil Kowalski guides under `references/motion/` name each other as `/skill-name`: read the matching folder in `references/motion/`. `npx impeccable` is optional; without the CLI, check by eye on screenshots.

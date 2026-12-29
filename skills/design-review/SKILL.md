@@ -37,7 +37,7 @@ Pick the tools present in this session, in this order:
 4. **Figma frames:** `get_screenshot` and `get_metadata` (load the Figma server's skills first); check variables and styles with `get_variable_defs`. Live-browser checks then wait for a build.
 5. **Code only:** reason from source and say plainly which findings were measured and which were inferred.
 
-Always capture desktop 1440 (first viewport and scrolled) and 390x844 mobile, and every reachable state: hover, focus, open, error, empty, loading, overlong content.
+Always capture desktop 1440 (first viewport and scrolled) and 390x844 mobile, and every reachable state: hover, focus, open, error, empty, loading, overlong content. On live or local builds, also check 1280, 1024 and 768 for overflow, clipping and wrapping. Open every screenshot you take and note what it shows; a shot nobody looked at is not evidence.
 
 Optional accelerators when Node and network allow: `npx impeccable detect --json <path>` (Impeccable's anti-pattern detector), `npx -y modern-web-guidance@latest legacy-scan <path> --json` (outdated platform patterns; verify each finding against its keep/drop rubric), `npx @google/design.md lint DESIGN.md`.
 
@@ -52,6 +52,17 @@ Every review covers what applies of:
 - **Performance:** LCP under 2.5s, CLS under 0.1, INP under 200ms; image weight and dimensions; font loading; long tasks.
 - **Copy:** the tells in `copy-tells.md`, button labels, error messages that name problem and fix, terminology consistency.
 - **Motion:** purpose, duration, easing, interruptibility, reduced motion (`review-animations/STANDARDS.md`).
+
+### Flow check (first, for anything with steps)
+
+A flow that fails here goes back before anyone polishes a screen. Walk it as five people: a first-timer without the jargon; someone with cheap, old or borrowed gear; someone who answers "I don't know"; someone who has nothing yet; an expert in a hurry. Flag, with the person or the step named:
+
+1. **A needless step:** it asks what the product can read, work out, sort or remember, or it could go and nothing would be lost. Check each screen, press, control, box and line. Typical: a screen or button that only confirms a choice just made, a tick where the amount on the button is enough, a box that repeats the title. Never flag safety, cost, privacy, the way out or the way back as needless.
+2. **A gate where advice is enough,** or several confirmations where one does. Plan and role limits are not a defect.
+3. **No way out** of a question about facts for someone who doesn't know or has nothing yet.
+4. **Hidden origin:** a list or result that doesn't say where it comes from or how to change it.
+5. **A silent cost:** money, credits, an allowance or someone's work used up without saying so first.
+6. **Cold or unexplained words:** it reads like a system, jargon has no explanation where it stands, or the text is about the product ("we" twice) and not about the person and what is theirs. Over-explaining on the screen itself is a defect too: the explanation goes behind the word.
 
 ### Slop sweep
 
@@ -68,6 +79,30 @@ Generated UI drifts into the same tells even when the floor passes. Flag each on
 9. **Best-case data.** Smooth curves and neat numbers. Check against the schema, validation limits and API contracts: max lengths, nulls, zero, huge counts.
 10. **Fully static.** State changes (open, add, remove, save) that snap with no transition.
 
+### Operate sweep (app screens, dashboards, settings, forms)
+
+Run this after the slop sweep on Operate screens. DESIGN.md wins on a clash. Flag each one with evidence:
+
+1. **Field text.** A sublabel that people do not need to fill the field correctly. Hints that prevent an error (password rules, a date format) are fine.
+2. **Help in the wrong place.** Secondary explanation standing on the page as text; or the reverse, task-critical information hidden in a tooltip, or a tooltip that does not open on focus and tap.
+3. **Repeats and leaks.** The same fact twice on a page; two terms for one concept; codebase names in the UI.
+4. **Data nobody acts on.** Counts, timestamps, KPI tiles, share bars.
+5. **Badges on the default state** or on plain metadata.
+6. **Borders.** Nested borders, or borders where space would separate; decorative icons; a sparkles icon as shorthand for AI.
+7. **Sections that do not apply.** Shown anyway, or an empty state asking for data this user cannot add. Upsell is the exception: a locked feature that is visible and labelled with its plan is not a defect, and promotional UI may use colour and repeat its call to action. Flag a locked feature that is hidden or has no plan label.
+8. **No dominant element**, main content below the fold on a 14-inch laptop (check at 1440x780), or a control far from what it changes.
+9. **Wasted width.** Text wrapped or truncated while its container has room. Running prose at 65-75ch is correct. Also flag wasted height: oversized headers or padding that push the task down the page. In tables, flag number columns whose digits do not line up.
+10. **Shift.** Sibling controls of different sizes; layout moving on load, hover or selection; font weight changing on selection. Also flag mixed alignments inside one section.
+11. **Rows.** Only part of a row that opens something is clickable, no cue before hover, or row controls that the keyboard cannot reach separately.
+12. **Long lists** with no summary and no "Show more".
+13. **Loading.** Chained skeletons, a skeleton unlike the final layout, or an empty state that flashes first. Also flag an action with no confirmed result, or a submit that can fire twice.
+14. **More than one filled primary button in a view; a modal opened from a modal; a destructive action styled like the primary one.**
+15. **Lost state.** Tabs, filters, sort order or page number that reset on refresh because they are not in the URL.
+16. **Siblings out of step.** The same pattern looks or behaves differently on a sibling page.
+17. **Brand names as plain text** where a recognisable logo exists, or a logo with no accessible name.
+18. **Charts.** Smoothed lines between real points; isolated points not drawn.
+19. **Leftovers** (code reviews): handlers, strings, styles or queries that served removed UI.
+
 ## 4. Report
 
 Open with a one-line verdict and the scope reviewed. Then findings, most severe first:
@@ -81,11 +116,21 @@ Fix: the specific change, at its token or shared component when possible.
 
 Severity: **P0** blocks a task or excludes users (keyboard trap, unlabelled control, content unreadable); **P1** major friction or a WCAG AA failure; **P2** noticeable quality issue; **P3** polish. For critiques, add the Nielsen scores table and the top three things to keep.
 
+For a new or redesigned screen, add the **ship gate**, one line each with pass, fail or not checked:
+
+1. **Five seconds:** a new user can say what the screen is for. This is the reviewer's judgement, not a user test.
+2. **Next action:** it is obvious without reading everything.
+3. **One more cut:** nothing else can go without a loss of usefulness.
+4. **Proof:** every claim has a shot, a value or a test result behind it.
+5. **The bar:** name one thing that a best-in-class product for the same job does better. Open that product (use `ui-research`), never compare from memory; if you could not open one, write "not compared".
+
+Any fail means the screen is not ready to ship. List open design choices under **Needs your decision**, each with the options and your recommendation.
+
 Then: what was measured versus inferred, what could not be checked, and the one playbook to run next. Do not soften open findings; do not call a partial pass a whole-surface approval.
 
 ## 5. When fixing
 
-Fix functional defects before cosmetic ones (polish triage order). Fix causes, not symptoms: reserved space rather than fades for layout shift, tokens rather than one-off values, shared components rather than local patches. Re-capture the same views after fixing and show before and after. Never edit a third-party kit or suppress a checker to make a finding disappear.
+Fix functional defects before cosmetic ones (polish triage order). Fix causes, not symptoms: reserved space rather than fades for layout shift, tokens rather than one-off values, shared components rather than local patches. Re-capture the same views after fixing, at the same size and with the same data, and show before and after. Never edit a third-party kit or suppress a checker to make a finding disappear.
 
 ## Sources
 
@@ -93,4 +138,4 @@ Impeccable (critique, rubric, audit, polish, harden, optimize, craft floor), Chr
 
 ## Note on bundled guides
 
-The Emil Kowalski guides under `references/motion/` were written as standalone skills. Ignore their "Initial Response" sections and their `/skill-name` invocations: read the matching folder in `references/motion/` instead. Mentions of `npx impeccable` are optional accelerators; without the CLI, check by eye on screenshots.
+The Emil Kowalski guides under `references/motion/` name each other as `/skill-name`: read the matching folder in `references/motion/`. `npx impeccable` is optional; without the CLI, check by eye on screenshots. This file wins over `references/review/critique.md` where that playbook says a critique fails without the detector: do the visual check, and say in the report that the detector did not run.

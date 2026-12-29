@@ -99,6 +99,7 @@ Not mine, but I use or rate them:
 - [**ponytail**](https://github.com/DietrichGebert/ponytail): makes a coding agent reuse existing code, the standard library and native platform features before writing new code.
 - [**caveman**](https://github.com/JuliusBrussee/caveman): shortens what the agent says.
 - [**superpowers**](https://github.com/obra/superpowers): a full development method for coding agents (brainstorm, plan, test-driven work, review).
+- [**ui-research**](https://github.com/emilkowalski/skills/tree/main/skills/ui-research) by Emil Kowalski: researches how the best products solve a UI pattern. The design suite calls it when it is installed.
 - [**Anthropic skills**](https://github.com/anthropics/skills): the official examples, including documents (docx, xlsx, pptx, pdf) and the skill creator.
 
 ## Licence

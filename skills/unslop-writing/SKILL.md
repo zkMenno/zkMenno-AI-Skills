@@ -32,10 +32,9 @@ presets supply optional voice, but neither can override the core contract.
 
 ## Routing
 
-**When the user invokes a sub-command (`/unslop-writing teach ...`, `/unslop-writing cleanup
-...`), you MUST read `references/commands/<command>.md` before acting.
-Non-optional — the command file defines the flow, and skipping it drops steps the
-user expects.** A bare `/unslop-writing <text>` with no leading command word defaults to
+When the user invokes a sub-command (`/unslop-writing teach ...`, `/unslop-writing cleanup
+...`), read `references/commands/<command>.md` before acting: it defines the flow, and
+skipping it drops steps the user expects. A bare `/unslop-writing <text>` with no leading command word defaults to
 `rewrite`. If the first word does not match a command but the intent clearly maps
 to one (e.g. "flag the AI tells, don't change anything" → `cleanup` report-only),
 load that command file and proceed as if invoked.
@@ -133,13 +132,8 @@ For strict or requested analysis:
 
 ## Maintenance
 
-The eval contracts define the product. Add scanner examples eval-first in
-`evals/fixtures/contracts/scanner-examples.json`; use
-`evals/adversarial-evals.json` for agent behavior and routing. Do not edit legacy
-`evals/evals.json`. New patterns need a false-negative example and a
-false-positive protection example. Agent behavior changes need a `skill` row
-and a regenerated shared benchmark. For the
-concrete procedures (add a phrase or structure, list current patterns, sync with
-Wikipedia's signs-of-AI-writing page), read `references/maintenance.md`. Found a
+The eval files are in the upstream unslop repo, not in this skill. To add a phrase or
+structure, list current patterns, or sync with Wikipedia's signs-of-AI-writing page,
+read `references/maintenance.md`. Found a
 new AI-ism in the wild? `references/commands/contribute.md` turns the exact
 snippet into a contract example and a structured PR, keeping both user-confirmation gates.
