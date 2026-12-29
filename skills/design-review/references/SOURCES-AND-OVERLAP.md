@@ -1,6 +1,6 @@
 # Sources, overlap and resolved conflicts
 
-Snapshot: 2026-12-08. Eight upstream sources, split across four skills: `design-brief` (prompt enhancement, direction, DESIGN.md), `design-figma` (designing in Figma), `design-build` (building in code) and `design-review` (audits and reviews). Each skill carries only the references its job needs; licences in `../LICENSES/`.
+Snapshot: 2026-12-08, with Emil Kowalski's fixes up to 2026-12-27 merged in by hand. Eight upstream sources, split across four skills: `design-brief` (prompt enhancement, direction, DESIGN.md), `design-figma` (designing in Figma), `design-build` (building in code) and `design-review` (audits and reviews). Each skill carries only the references its job needs; licences in `../LICENSES/`.
 
 ## What each source brings
 

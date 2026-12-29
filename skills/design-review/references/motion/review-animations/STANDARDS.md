@@ -104,7 +104,7 @@ Slow where the user is deciding, fast where the system responds.
 
 ```css
 .overlay { transition: clip-path 200ms var(--ease-out); }            /* release: fast */
-.button:active .overlay { transition: clip-path 2s linear; }  /* press: slow, deliberate */
+.button[data-holding] .overlay { transition: clip-path 2s linear; }  /* press: slow, deliberate */
 ```
 
 ## Performance
@@ -136,7 +136,7 @@ Slow where the user is deciding, fast where the system responds.
 
 ## Gestures & drag
 
-- **Momentum dismissal**: don't require crossing a distance threshold — compute velocity (`Math.abs(distance)/elapsedMs`); dismiss if `> ~0.11`. A flick should be enough.
+- **Momentum dismissal**: don't require crossing a distance threshold — dismiss on a flick too (the last move faster than `~0.11px/ms` toward the way out; a flick back cancels). An average over the whole drag misses a change of direction.
 - **Damping at boundaries**: dragging past a natural edge moves less the further you go (real things slow before stopping).
 - **Pointer capture** once dragging starts, so it continues when the pointer leaves bounds.
 - **Multi-touch protection**: ignore extra touch points after the drag begins (`if (isDragging) return`) — prevents jumps.
@@ -148,7 +148,7 @@ When a crossfade shows two overlapping states despite tuning easing/duration, ad
 
 ## Stagger
 
-Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagger is decorative — never block interaction while it plays. For group entrances, follow `../choreograph/GUIDE.md` (one entrance per container, non-uniform delays).
+Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagger is decorative — never block interaction while it plays. For group entrances, follow the `choreograph` guide in the `design-build` skill (one entrance per container, non-uniform delays).
 
 ```css
 .item { opacity: 0; transform: translateY(8px); animation: fadeIn 300ms var(--ease-out) forwards; }

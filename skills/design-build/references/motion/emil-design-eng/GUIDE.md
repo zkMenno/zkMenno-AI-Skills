@@ -408,7 +408,8 @@ Every element has an anchor point from which transforms execute. The default is 
   clip-path: inset(0 100% 0 0);
   transition: clip-path 200ms var(--ease-out);
 }
-.button:active .overlay {
+/* Set by the same code that starts and clears the timer */
+.button[data-holding] .overlay {
   clip-path: inset(0 0 0 0);
   transition: clip-path 2s linear;
 }
@@ -420,7 +421,7 @@ Duplicate the tab list. Style the copy as "active" (different background, differ
 
 ### Hold-to-delete pattern
 
-Use `clip-path: inset(0 100% 0 0)` on a colored overlay. On `:active`, transition to `inset(0 0 0 0)` over 2s with linear timing. On release, snap back with 200ms ease-out. Add `scale(0.97)` on the button for press feedback.
+Use `clip-path: inset(0 100% 0 0)` on a colored overlay. While held (`data-holding`), transition to `inset(0 0 0 0)` over 2s with linear timing. On release, snap back with 200ms ease-out. Add `scale(0.97)` on the button for press feedback. Fire the action from a timer, never from `transitionend`: a second hold can finish early. Full recipe: `../animate/RECIPES.md`.
 
 ### Image reveals on scroll
 
@@ -434,13 +435,16 @@ Overlay two images. Clip the top one with `clip-path: inset(0 50% 0 0)`. Adjust 
 
 ### Momentum-based dismissal
 
-Don't require dragging past a threshold. Calculate velocity: `Math.abs(dragDistance) / elapsedTime`. If velocity exceeds ~0.11, dismiss regardless of distance. A quick flick should be enough.
+Don't require dragging past a threshold. Use the speed of the last move before release, not the average over the whole drag: an average misses a quick change of direction. Over ~0.11px/ms toward the way out, dismiss regardless of distance. A flick back cancels, also past the threshold. On `pointercancel`, always return.
 
 ```js
-const timeTaken = new Date().getTime() - dragStartTime.current.getTime();
-const velocity = Math.abs(swipeAmount) / timeTaken;
+// `last` is updated on every pointermove, see Drag to dismiss in ../animate/RECIPES.md
+const velocity = performance.now() - last.t < 50 ? last.velocity : 0;
+const fast = Math.abs(velocity) > 0.11;
+const flicked = fast && Math.sign(velocity) === Math.sign(swipeAmount);
+const flickedBack = fast && Math.sign(velocity) === -Math.sign(swipeAmount);
 
-if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
+if (!flickedBack && (flicked || Math.abs(swipeAmount) >= SWIPE_THRESHOLD)) {
   dismiss();
 }
 ```
@@ -597,7 +601,7 @@ Pressing should be slow when it needs to be deliberate (hold-to-delete: 2s linea
 }
 
 /* Press: slow and deliberate */
-.button:active .overlay {
+.button[data-holding] .overlay {
   transition: clip-path 2s linear;
 }
 ```
