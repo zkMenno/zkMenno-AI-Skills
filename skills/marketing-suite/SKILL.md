@@ -63,7 +63,7 @@ Multi-part requests chain modules and carry evidence forward rather than re-rese
 | Topic | Core says | Playbook adds | Ruling |
 |---|---|---|---|
 | Audits | Weighted 0-100 across six dimensions, report to file | CRO's page-by-page checklists | Core scoring and report skeleton; playbook checklists feed the findings |
-| Copy | Generate wide, panel-score, de-slop | Page-specific frameworks, editing modes | Core process; playbooks for page type and edit mode. Always run `core/slop-patterns.md` before delivering prose |
+| Copy | Generate wide, panel-score, de-slop | Page-specific frameworks, editing modes | Core process; playbooks for page type and edit mode. De-slop prose once before delivering it (see Output standards) |
 | Context file | `brand-context.md` | `.agents/product-marketing.md` | Read either; create the playbook format |
 | AI search | GEO workflow with per-engine behaviour | AI-SEO content patterns, schema | Core workflow; playbooks for implementation |
 | Ads | Fatigue diagnosis, concept coverage, hook engine | Platform setup, budget, creative volume | Core for diagnosis and hooks; playbooks for platform mechanics |
@@ -93,7 +93,7 @@ Reports follow this skeleton and are written to a file people can forward (a doc
 ## What I couldn't determine
 ```
 
-Copy deliverables lead with the copy, reasoning after: recommended option first, scored runners-up, then the single sharpest test contrast. If an `unslop` skill is available, run outgoing prose through it as well as `slop-patterns.md`.
+Copy deliverables lead with the copy, reasoning after: recommended option first, scored runners-up, then the single sharpest test contrast. De-slop outgoing prose once: with the `unslop-writing` skill if it is available, otherwise with `core/slop-patterns.md`.
 
 ## Fan-out
 

@@ -1,6 +1,6 @@
 ---
-name: instruction-audit
-description: Audit and prune agent instructions (CLAUDE.md, AGENTS.md, nested rule files, skills, subagents, project instructions, user preferences) against the current model - find rules that are outdated, duplicated, conflicting, unenforced or limiting, and propose cuts, moves and fixes. Use for "audit my instructions", "prune CLAUDE.md", "prompt audit", the monthly prune, or after a model change.
+name: "instruction-audit"
+description: "Audit and prune agent instructions (CLAUDE.md, AGENTS.md, skills, project instructions, preferences) against the current model. Use for 'audit my instructions', 'prompt audit' or the monthly prune."
 ---
 
 # Instruction audit
@@ -35,11 +35,23 @@ Signals worth flagging:
 - `CLAUDE.md` that says "read AGENTS.md" without `@AGENTS.md`: the rules can be skipped or lost after compaction.
 - Copies of one skill that drifted apart.
 - Rules no logged miss supports and no session used in two months.
+- The same check asked for at several stages (builder, lead, gate): keep the gate, cut the repeats. Opus 5.6 already
+  checks more by default, so stacked rules cost time.
+- Writing rules that damage grammar to save words: cut them. Keep a style the owner chose on purpose.
+- Names that no longer exist: model versions, plugins, skills, section headings, a role another agent took over.
+- Effort levels carried over from an older model: retest them, starting at the default.
+- Sources that disagree: compare the project instructions, project docs, repo files and saved memory with each other. The
+  newer dated decision wins. Look for it before you turn the disagreement into a question for the owner.
+- Pointers: check that every named section, file, skill and scheduled job still exists.
+- An "ignore this folder" rule: check whether search still returns that folder's files.
 
 ## 3. Evidence before cutting
 - Search the issue tracker, review log or "missed by" notes for incidents behind a rule. A rule with an incident
   behind it stays, even if it looks redundant.
 - A new review checklist item needs at least two misses it would have caught.
+- Read every source before you recommend a cut. A rule that looks redundant can have its reason in a file you have not read.
+- After a scripted cut, list the removed lines and read them. Check that nothing useful went with them.
+- A reworded rule can become looser. Have a fresh reviewer compare old and new wording of rules that guard something.
 - Never cut a safety, privacy, money, data or access rule. Enforce it or keep it, and list it in the report.
 
 ## 4. Propose, don't impose
